@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: food-app
+
+  datasource:
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    url: jdbc:sqlserver://localhost:1433;databaseName=db2;trustServerCertificate=true;
+    username: sa
+    password: Bharath@2024
+
+  jpa:
+    hibernate:
+      show_sql: true
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    properties:
+      hibernate:
+        ddl-auto: update
+        dialect: org.hibernate.dialect.SQLServerDialect
+
+  security:
+    oauth2:
+      client:
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8080/realms/food-delivery
+        registration:
+          keycloak:
+            client-id: food-ordering-client
+            client-secret: RHKcXm3lQSm9ypzYjZEu1F9n7k4hdTu5
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/keycloak"
+            scope: openid,profile,email
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/food-delivery
+
+server:
+  port: 8082
